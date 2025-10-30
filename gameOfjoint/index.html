@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stoner Spillet – Joint Mode (3D Dice)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Game of joint V2 <span class="badge">beta</span></h1>
+    </header>
+
+    <section id="setup" class="card">
+      <h2>Opsætning</h2>
+      <p>Tilføj spillere og start spillet.</p>
+      <div class="players">
+        <div class="player-row">
+          <input class="player-input" placeholder="Spiller 1" />
+        </div>
+        <div class="player-row">
+          <input class="player-input" placeholder="Spiller 2" />
+        </div>
+      </div>
+      <div class="row gap">
+        <button id="addPlayer" class="btn secondary">+ Tilføj spiller</button>
+        <button id="startBtn" class="btn primary">Start spil</button>
+      </div>
+    </section>
+
+    <section id="game" class="card hidden">
+      <div class="hud">
+        <div class="hud-left">
+          <div><strong>Runde:</strong> <span id="roundLbl">1</span></div>
+          <div><strong>Tur:</strong> <span id="turnLbl">-</span></div>
+        </div>
+        <div class="hud-center" id="podium">
+          <span class="medal gold" title="1. plads">1</span><span id="pod1">—</span>
+          <span class="medal silver" title="2. plads">2</span><span id="pod2">—</span>
+          <span class="medal bronze" title="3. plads">3</span><span id="pod3">—</span>
+        </div>
+        <div class="hud-right">
+          <button id="stopBtn" class="btn tertiary small">Stop / Resultat</button>
+        </div>
+      </div>
+
+      <div class="board" id="board"></div>
+
+      <div class="panel">
+        <div class="dice-wrapper fancy">
+          <div class="scene" id="scene">
+            <div class="cube" id="cube">
+              <div class="face one">1</div>
+              <div class="face two">2</div>
+              <div class="face three">3</div>
+              <div class="face four">4</div>
+              <div class="face five">5</div>
+              <div class="face six">6</div>
+            </div>
+          </div>
+          <div class="dice-readout">
+            <div class="sparkle" id="sparkle"></div>
+            <div id="diceVal" class="diceVal">–</div>
+            <small id="hintLbl">Tryk “Udført!” når handlingen er lavet.</small>
+          </div>
+        </div>
+        <div class="status">
+          <h3>Status</h3>
+          <ul id="score"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <dialog id="actionModal">
+    <h3 id="actionTitle">Joint tid</h3>
+    <p id="actionText">Tag 2 sug og hold vejret i 10 sekunder.</p>
+    <div class="row gap">
+      <button id="actionConfirm" class="btn primary">Udført!</button>
+    </div>
+    <div id="failBtnContainer" style="display:none"></div>
+  </dialog>
+
+  <!-- Results Modal (can be opened anytime) -->
+  <dialog id="resultsModal">
+    <h2>Resultat</h2>
+    <div class="trophies">
+      <div class="trophy gold">
+        <div class="cup"></div><div class="stem"></div><div class="base"></div>
+        <span>1. plads</span>
+      </div>
+      <div class="trophy silver">
+        <div class="cup"></div><div class="stem"></div><div class="base"></div>
+        <span>2. plads</span>
+      </div>
+      <div class="trophy bronze">
+        <div class="cup"></div><div class="stem"></div><div class="base"></div>
+        <span>3. plads</span>
+      </div>
+    </div>
+    <p id="winnersList"></p>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-title">Hårdeste ting</div>
+        <div class="stat-value" id="hardestLbl">—</div>
+      </div>
+      <div class="stat">
+        <div class="stat-title">Længste hold</div>
+        <div class="stat-value" id="longestHoldLbl">—</div>
+      </div>
+    </div>
+
+    <p class="othersMsg">Alle andre tager en lunge 💨</p>
+    <div class="row gap">
+      <button id="resumeBtn" class="btn secondary">Fortsæt</button>
+      <button id="restartBtn" class="btn secondary">Spil igen</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
